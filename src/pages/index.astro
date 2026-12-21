@@ -1,0 +1,31 @@
+---
+import Layout from '../components/Layout.astro';
+import {home, events, projects, day, hours} from '../lib/data';
+const upcoming=events.filter(e=>e.end>new Date());
+const past=events.slice(0,events.length-upcoming.length).reverse();
+---
+<Layout>
+<section class="hero"><div class="wrap stage">
+<div class="copy">
+<div class="tag"><i></i> Synthesizer-Meetup · Leipzig</div>
+<h1>Schwingkreis</h1>
+<p>{home.intro}</p>
+<a class="button" href="#termine">Zu den Terminen <span>↓</span></a>
+</div>
+<svg class="wave" viewBox="-250 -250 500 500" fill="none" aria-hidden="true">
+{Array.from({length:54},(_,i)=>
+<ellipse cx="0" cy="0" rx={222-i*1.15} ry={62+i*.72} transform={'rotate('+(i*3.1-20)+')'} stroke={'hsl('+(10+i*.65)+' 100% 63%)'} stroke-width="1.5"/>)}
+</svg>
+</div></section>
+<section class="paper" id="termine"><div class="wrap block">
+<div class="row"><h2>Termine</h2><a class="link" href="/termine.ics">Kalender (.ics) ↓</a></div>
+{upcoming.map(e=><a href={e.path} class="gig">
+<time datetime={e.start.toISOString()}>{day(e.start)}</time>
+<div><strong>{e.title}</strong><small>{e.venue} · {e.address}</small></div>
+<span>{hours(e)}</span><b><svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14L14 2M3 2H14V13"/></svg></b></a>)}
+{!upcoming.length && <p>Neue Termine findest du auf <a class="link" href={home.meetup}>Meetup <svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14L14 2M3 2H14V13"/></svg></a>.</p>}
+{past.length>0 && <details><summary>Vergangene Termine</summary>{past.map(e=><p><a class="link" href={e.path}>{day(e.start)} · {e.title}</a></p>)}</details>}
+</div></section>
+{projects.length>0 && <section id="projekte" class="wrap block"><h2>Projekte</h2>{projects.map(p=><a class="project" href={p.path}><strong>{p.title} <svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14L14 2M3 2H14V13"/></svg></strong><p>{p.summary}</p></a>)}</section>}
+<section id="mitmachen" class="join"><div class="wrap block"><h2>Mitmachen</h2><p>{home.about}</p><a class="link" href={home.meetup}>Unsere Gruppe auf Meetup <svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div></section>
+</Layout>

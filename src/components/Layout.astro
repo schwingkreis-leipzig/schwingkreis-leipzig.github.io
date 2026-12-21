@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/space-grotesk';
+import './style.css';
+import { home, projects, pages } from '../lib/data';
+const {title='Synthesizer-Treffen in Leipzig'}=Astro.props;
+---
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} · Schwingkreis Leipzig</title>
+<meta name="description" content={home.intro}/>
+<link rel="icon" href="/welle.svg"/>
+<link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+<link rel="alternate" type="application/rss+xml" title="Termine" href="/rss.xml"/>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/welle.svg" width="38" height="38" alt=""/>Schwingkreis</a>
+<nav><a href="/#termine">Termine</a>{projects.length>0 && <a href="/#projekte">Projekte</a>}<a href="/#mitmachen">Mitmachen</a><a href={home.meetup}>Meetup <svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14L14 2M3 2H14V13"/></svg></a></nav>
+</div></header>
+<main><slot/></main>
+<footer><div class="wrap bar">
+<a href="/">Schwingkreis Leipzig</a>
+<nav>{pages.map(p=><a href={'/'+p.id+'/'}>{p.title}</a>)}<a href="/termine.ics">iCal</a><a href="/rss.xml">RSS</a><a href="/termine.json">JSON</a></nav>
+</div></footer>
+</body></html>

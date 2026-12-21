@@ -1,0 +1,8 @@
+---
+import Layout from '../../components/Layout.astro';
+import {projects} from '../../lib/data';
+export function getStaticPaths(){return projects.map(p=>({params:{id:p.id}, props:{p}}));}
+const {p}=Astro.props;
+const Content=p.Content;
+---
+<Layout title={p.title}><article class="wrap block"><a class="link" href="/#projekte">← Projekte</a><h1>{p.title}</h1><p>{p.summary}</p>{p.image && <img src={p.image} alt={p.title}/>}<Content/></article></Layout>

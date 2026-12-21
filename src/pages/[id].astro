@@ -1,0 +1,8 @@
+---
+import Layout from '../components/Layout.astro';
+import {pages} from '../lib/data';
+export function getStaticPaths(){return pages.map(p=>({params:{id:p.id},props:{p}}));}
+const {p}=Astro.props;
+const Content=p.Content;
+---
+<Layout title={p.title}><article class="wrap block"><a class="link" href="/">← Startseite</a><h1>{p.title}</h1><Content/></article></Layout>

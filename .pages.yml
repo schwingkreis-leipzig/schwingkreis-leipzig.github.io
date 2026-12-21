@@ -1,0 +1,63 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: start
+    label: Startseite
+    type: file
+    path: src/content/start.json
+    fields:
+      - {name: intro, label: Kurztext, type: text, required: true}
+      - {name: meetup, label: Meetup-Link, type: string, required: true}
+      - {name: about, label: Mitmachen, type: text, required: true}
+  - name: termine
+    label: Termine
+    type: collection
+    path: src/content/termine
+    filename: "{fields.start}-{primary}.md"
+    subfolders: false
+    view:
+      fields: [title, start, published]
+      primary: title
+    fields:
+      - {name: title, label: Titel, type: string, required: true}
+      - name: start
+        label: Beginn
+        type: date
+        required: true
+        options: {time: true, timezone: Europe/Berlin}
+      - name: end
+        label: Ende
+        type: date
+        required: true
+        options: {time: true, timezone: Europe/Berlin}
+      - {name: venue, label: Ort, type: string, required: true}
+      - {name: address, label: Adresse, type: string, required: true}
+      - {name: link, label: "Externer Link (HTTPS)", type: string}
+      - {name: image, label: Plakat, type: image}
+      - {name: body, label: Beschreibung, type: rich-text}
+      - {name: published, label: "Auf der Website anzeigen", type: boolean, default: false}
+  - name: projekte
+    label: Projekte
+    type: collection
+    path: src/content/projekte
+    filename: "{primary}.md"
+    subfolders: false
+    fields:
+      - {name: title, label: Titel, type: string, required: true}
+      - {name: summary, label: Kurztext, type: text, required: true}
+      - {name: image, label: Titelbild, type: image}
+      - {name: body, label: Beschreibung, type: rich-text}
+      - {name: published, label: "Auf der Website anzeigen", type: boolean, default: false}
+  - name: impressum
+    label: Impressum
+    type: file
+    path: src/content/impressum.md
+    fields:
+      - {name: body, label: Inhalt, type: rich-text}
+  - name: datenschutz
+    label: Datenschutz
+    type: file
+    path: src/content/datenschutz.md
+    fields:
+      - {name: body, label: Inhalt, type: rich-text}

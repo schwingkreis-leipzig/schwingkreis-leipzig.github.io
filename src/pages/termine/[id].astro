@@ -1,0 +1,18 @@
+---
+import Layout from '../../components/Layout.astro';
+import { events, day, hours } from '../../lib/data';
+export function getStaticPaths(){ return events.map(e=>({params:{id:e.id}, props:{e}})); }
+const {e}=Astro.props;
+const Content=e.Content;
+---
+<Layout title={e.title+' · '+day(e.start)}>
+<article class="wrap block">
+<a class="link" href="/#termine">← Alle Termine</a>
+<h1>{e.title}</h1>
+<div class="tag">{day(e.start)} · {hours(e)}</div>
+<p><strong>{e.venue}</strong><br/>{e.address}</p>
+{e.image && <img src={e.image} alt={'Plakat für '+e.title}/>}
+<Content/>
+{e.link && <a class="button" href={e.link}>Zum Veranstaltungslink <svg aria-hidden="true" width="0.85em" height="0.85em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 14L14 2M3 2H14V13"/></svg></a>}
+</article>
+</Layout>
